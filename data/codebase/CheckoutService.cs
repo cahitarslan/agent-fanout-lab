@@ -28,7 +28,7 @@ public sealed class CheckoutService(
         {
             var request = new ChargeRequest(order.Id, command.CardNumber, command.CardToken,
                 (long)order.Total.Lira, order.Total.Currency, key); // #BUG:X1
-            var result = await retry.ExecuteAsync(t => gateway.ChargeAsync(request, t), ct);
+            var result = await retry.ExecuteAsync(t => gateway.ChargeAsync(request, t), ct); // #SEE:X8
 
             order.Paid = order.Total;
             order.Status = PaymentStatus.Captured;

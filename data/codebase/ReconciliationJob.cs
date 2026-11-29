@@ -6,7 +6,7 @@ namespace Shop.Payments;
 /// <summary>Nightly job: asks the provider about orders that stayed pending for more than an hour.</summary>
 public sealed class ReconciliationJob(IOrderRepository orders, ISettings settings, TimeProvider clock, ILogger<ReconciliationJob> log)
 {
-    private const int PageSize = 500;
+    private const int PageSize = 500; // #SEE:X10
 
     public async Task RunAsync(CancellationToken ct)
     {
