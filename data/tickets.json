@@ -1,0 +1,422 @@
+[
+ {
+  "id": 1,
+  "text": "Aldığım ayakkabı küçük geldi, iade etmek istiyorum. 1.249,90 TL ödemiştim.",
+  "category": "refund",
+  "amountTry": 1249.9,
+  "urgent": false
+ },
+ {
+  "id": 2,
+  "text": "Siparişim 5 gündür \"dağıtımda\" görünüyor ama gelmedi.",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 3,
+  "text": "Kartımdan aynı sipariş için iki kez 389,50 TL çekilmiş!",
+  "category": "payment",
+  "amountTry": 389.5,
+  "urgent": true
+ },
+ {
+  "id": 4,
+  "text": "Şifremi unuttum, sıfırlama maili de gelmiyor.",
+  "category": "account",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 5,
+  "text": "Bu mont su geçirmez mi? Kışın yağmurda kullanacağım.",
+  "category": "product",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 6,
+  "text": "Hesabıma benim dışımda biri girmiş, e-posta adresim değişmiş.",
+  "category": "account",
+  "amountTry": null,
+  "urgent": true
+ },
+ {
+  "id": 7,
+  "text": "Kargo firması paketi yanlış adrese bırakmış, komşuda da yok.",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 8,
+  "text": "Taksit seçeneği görünmüyor, 3 taksit yapabilir miyim? Tutar 4.500 TL.",
+  "category": "payment",
+  "amountTry": 4500.0,
+  "urgent": false
+ },
+ {
+  "id": 9,
+  "text": "Ürün kırık geldi, paramı geri istiyorum.",
+  "category": "refund",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 10,
+  "text": "Telefon numaramı değiştirmek istiyorum, eski hattım kapandı.",
+  "category": "account",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 11,
+  "text": "Siparişimi iptal ettim ama 799 TL hâlâ iade edilmedi.",
+  "category": "refund",
+  "amountTry": 799.0,
+  "urgent": false
+ },
+ {
+  "id": 12,
+  "text": "Kargo ücreti neden 49,90 TL? Ücretsiz kargo sınırını geçtiğimi sanıyordum.",
+  "category": "shipping",
+  "amountTry": 49.9,
+  "urgent": false
+ },
+ {
+  "id": 13,
+  "text": "Sipariş vermedim ama kartımdan 1.150 TL çekildi.",
+  "category": "payment",
+  "amountTry": 1150.0,
+  "urgent": true
+ },
+ {
+  "id": 14,
+  "text": "Bu blenderın garantisi kaç yıl?",
+  "category": "product",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 15,
+  "text": "Fatura adresimi yanlış yazmışım, faturayı düzeltebilir misiniz?",
+  "category": "payment",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 16,
+  "text": "Kartım sürekli reddediliyor, bankam sorun yok diyor.",
+  "category": "payment",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 17,
+  "text": "Paket hasarlı geldi, kutusu ezilmiş ama ürün sağlam.",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 18,
+  "text": "Beden tablosunda L ile XL arasındaki fark nedir?",
+  "category": "product",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 19,
+  "text": "İki yüz liralık hediye çekimi kullanamıyorum, hesapta görünmüyor.",
+  "category": "payment",
+  "amountTry": 200.0,
+  "urgent": false
+ },
+ {
+  "id": 20,
+  "text": "Hesabımdan haberim olmadan şifre değiştirilmiş, giriş yapamıyorum.",
+  "category": "account",
+  "amountTry": null,
+  "urgent": true
+ },
+ {
+  "id": 21,
+  "text": "Aldığım kulaklığın bir tarafı çalışmıyor, değişim değil iade istiyorum.",
+  "category": "refund",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 22,
+  "text": "Teslimat saatini akşama alabilir miyim?",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 23,
+  "text": "Ürün sayfasındaki fiyat sepette farklı çıkıyor, hangisi doğru?",
+  "category": "product",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 24,
+  "text": "Çift çekim olmuş, ekstrede 2 ayrı 74,99 TL var.",
+  "category": "payment",
+  "amountTry": 74.99,
+  "urgent": true
+ },
+ {
+  "id": 25,
+  "text": "Hesabımı tamamen kapatmak istiyorum.",
+  "category": "account",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 26,
+  "text": "Kargom yurt dışından mı geliyor? Gümrük ücreti çıkar mı?",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 27,
+  "text": "İade kargosu için kod alamadım, 14 gün dolmak üzere.",
+  "category": "refund",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 28,
+  "text": "Bu ürünün siyah rengi ne zaman stoğa girer?",
+  "category": "product",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 29,
+  "text": "Sepette indirim kodu çalışmıyor, 150 TL indirim yazıyordu.",
+  "category": "payment",
+  "amountTry": 150.0,
+  "urgent": false
+ },
+ {
+  "id": 30,
+  "text": "Hesabıma tanımadığım bir cihazdan giriş yapılmış, bildirim geldi.",
+  "category": "account",
+  "amountTry": null,
+  "urgent": true
+ },
+ {
+  "id": 31,
+  "text": "Paket teslim edildi görünüyor ama elime ulaşmadı.",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 32,
+  "text": "Yanlış renk gönderilmiş, iade edip paramı almak istiyorum, 560 TL.",
+  "category": "refund",
+  "amountTry": 560.0,
+  "urgent": false
+ },
+ {
+  "id": 33,
+  "text": "Kapıda ödeme seçeneği var mı?",
+  "category": "payment",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 34,
+  "text": "Kahve makinesi su sızdırıyor, nasıl tamir ettirebilirim?",
+  "category": "product",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 35,
+  "text": "E-posta adresimi yenisiyle değiştirmek istiyorum.",
+  "category": "account",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 36,
+  "text": "İade ettiğim ürün depoya ulaşmış ama 2.340 TL hâlâ hesabıma yatmadı.",
+  "category": "refund",
+  "amountTry": 2340.0,
+  "urgent": false
+ },
+ {
+  "id": 37,
+  "text": "Kargo takip numarası çalışmıyor.",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 38,
+  "text": "Ödeme sayfasında hata aldım ama para çekildi, sipariş oluşmadı. Tutar 999 TL.",
+  "category": "payment",
+  "amountTry": 999.0,
+  "urgent": true
+ },
+ {
+  "id": 39,
+  "text": "Bu laptopun RAM'i sonradan artırılabilir mi?",
+  "category": "product",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 40,
+  "text": "Siparişim başka bir şehre gönderilmiş, adres doğru olduğu halde.",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 41,
+  "text": "Aynı ürünü iki kez almışım, birini iade edip 89,90 TL'yi geri alabilir miyim?",
+  "category": "refund",
+  "amountTry": 89.9,
+  "urgent": false
+ },
+ {
+  "id": 42,
+  "text": "Giriş yaparken doğrulama kodu gelmiyor.",
+  "category": "account",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 43,
+  "text": "Faturamda KDV yanlış gösterilmiş.",
+  "category": "payment",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 44,
+  "text": "Bu ayakkabının tabanı kaymaz mı?",
+  "category": "product",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 45,
+  "text": "Kargo 3 gün gecikti, hediye olarak almıştım.",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 46,
+  "text": "Üyeliğimi biri başka adla kullanıyor, adres ve isim bilgilerim değişmiş.",
+  "category": "account",
+  "amountTry": null,
+  "urgent": true
+ },
+ {
+  "id": 47,
+  "text": "Bin beş yüz liralık siparişimi iptal edip iade istiyorum.",
+  "category": "refund",
+  "amountTry": 1500.0,
+  "urgent": false
+ },
+ {
+  "id": 48,
+  "text": "Kredi kartıma iki kez provizyon alınmış, 3.200 TL bloke.",
+  "category": "payment",
+  "amountTry": 3200.0,
+  "urgent": true
+ },
+ {
+  "id": 49,
+  "text": "Ürün açıklamasında 2 yıl garanti yazıyor ama kutuda 1 yıl yazıyor.",
+  "category": "product",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 50,
+  "text": "Siparişin bir kısmı geldi, ikinci paket nerede?",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 51,
+  "text": "Banka ekstremde tanımadığım 45 TL'lik bir harcama sizden görünüyor, sipariş yok.",
+  "category": "payment",
+  "amountTry": 45.0,
+  "urgent": true
+ },
+ {
+  "id": 52,
+  "text": "Ayıplı ürün için iade talebim reddedildi, tekrar değerlendirin.",
+  "category": "refund",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 53,
+  "text": "Bu tabletin kutusundan şarj aleti çıkıyor mu?",
+  "category": "product",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 54,
+  "text": "Adres defterime yeni adres ekleyemiyorum.",
+  "category": "account",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 55,
+  "text": "Kurye \"adreste bulunamadı\" yazmış ama evdeydim.",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 56,
+  "text": "Kargo bedeli 39,90 TL iade edilir mi? Ürünü zaten iade ettim.",
+  "category": "refund",
+  "amountTry": 39.9,
+  "urgent": false
+ },
+ {
+  "id": 57,
+  "text": "Ürünün ölçüleri sayfada yok, yüksekliği kaç cm?",
+  "category": "product",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 58,
+  "text": "Taksitli ödemede faiz var mı, 12.000 TL'lik televizyon için soruyorum.",
+  "category": "payment",
+  "amountTry": 12000.0,
+  "urgent": false
+ },
+ {
+  "id": 59,
+  "text": "Sipariş geçmişim boş görünüyor, hesabım mı silindi?",
+  "category": "account",
+  "amountTry": null,
+  "urgent": false
+ },
+ {
+  "id": 60,
+  "text": "Kargo paketi açılmış geldi, içinden bir ürün eksik.",
+  "category": "shipping",
+  "amountTry": null,
+  "urgent": false
+ }
+]

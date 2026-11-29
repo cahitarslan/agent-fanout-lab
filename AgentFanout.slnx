@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/AgentFanout/AgentFanout.csproj" />
+  <Project Path="tests/AgentFanout.Tests/AgentFanout.Tests.csproj" />
+</Solution>

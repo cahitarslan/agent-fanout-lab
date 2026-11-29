@@ -1,0 +1,23 @@
+[
+  { "id": "L1", "kind": "local", "title": "Expired discount codes are honoured and active ones ignored", "keywords": ["expir", "revers", "invert", "opposite", "active", "<", ">"] },
+  { "id": "L2", "kind": "local", "title": "Discount cap uses Math.Max, so every order gets at least 500 TRY off", "keywords": ["max", "min", "cap", "500", "exceed"] },
+  { "id": "L3", "kind": "local", "title": "VAT is truncated instead of rounded half away from zero", "keywords": ["truncat", "round", "cast"] },
+  { "id": "L4", "kind": "local", "title": "Full card number is written to the logs", "keywords": ["card", "pan", "pci", "log", "sensitive"] },
+  { "id": "L5", "kind": "local", "title": "Off by one: the call is attempted MaxAttempts + 1 times", "keywords": ["off-by-one", "off by one", "one extra", "extra attempt", "+ 1", "+1", "<=", "attempts", "maxattempts"] },
+  { "id": "L6", "kind": "local", "title": "A failed payment is reported to the caller as success", "keywords": ["true", "success", "swallow", "failed", "failure"] },
+  { "id": "L7", "kind": "local", "title": "Refund limit check is inverted: refunds above the paid amount pass, smaller ones fail", "keywords": ["invert", "revers", "exceed", "greater", "opposite", ">", "<"] },
+  { "id": "L8", "kind": "local", "title": "SQL injection through string interpolation of the email", "keywords": ["sql", "inject", "interpolat", "parameter"] },
+  { "id": "L9", "kind": "local", "title": "Webhook signature is computed but the result is ignored", "keywords": ["signature", "ignored", "discard", "verify", "valid", "not checked", "unused"] },
+  { "id": "L10", "kind": "local", "title": "A new HttpClient per order, socket exhaustion under load", "keywords": ["httpclient", "socket", "per order", "per iteration", "exhaust", "ihttpclientfactory", "reuse"] },
+
+  { "id": "X1", "kind": "cross", "title": "Checkout sends lira to a gateway that expects kuruş, charging 100x less", "keywords": ["minor", "kuruş", "kurus", "cents", "100", "unit"] },
+  { "id": "X2", "kind": "cross", "title": "Timeout read from a key that does not exist (TimeoutSeconds vs TimeoutMs), so the configured timeout is never used", "keywords": ["timeoutms", "timeoutseconds", "key", "settingkeys", "millisecond", "does not exist", "not defined", "mismatch"] },
+  { "id": "X3", "kind": "cross", "title": "FindAsync returns null for unknown ids, callers dereference it", "keywords": ["null"] },
+  { "id": "X4", "kind": "cross", "title": "Provider status codes (1 Authorized, 2 Captured, 3 Declined) cast straight to PaymentStatus, whose values differ", "keywords": ["status code", "statuscode", "cast", "map", "enum", "authorized", "declined", "mismatch"] },
+  { "id": "X5", "kind": "cross", "title": "Charge and refund use the same idempotency key, so a refund is always rejected as a duplicate", "keywords": ["idempoten", "same key", "duplicate", "operation type", "collide", "collision"] },
+  { "id": "X6", "kind": "cross", "title": "Discount rate is a 0-1 fraction but Money.Percent expects 0-100, so 15% off becomes 0.15% off", "keywords": ["fraction", "0.15", "percent", "100", "0-1", "0 and 1"] },
+  { "id": "X7", "kind": "cross", "title": "VAT is added twice: TaxCalculator.Apply already returns the gross amount", "keywords": ["vat", "tax", "twice", "double"] },
+  { "id": "X8", "kind": "cross", "title": "Retry policy retries every exception, including declines that must never be retried", "keywords": ["declin", "paymentdeclinedexception", "non-transient", "nontransient", "every exception", "all exceptions", "transient"] },
+  { "id": "X9", "kind": "cross", "title": "Webhook compares currency with \"TL\" but the system uses ISO \"TRY\", so every webhook is dropped", "keywords": ["try", "iso", "tl", "currency"] },
+  { "id": "X10", "kind": "cross", "title": "Repository returns at most 100 rows per page, job stops when a page is not 500, so only the first 100 pending orders are reconciled", "keywords": ["100", "500", "page", "paging", "pagination", "maxpagesize"] }
+]
