@@ -1,0 +1,649 @@
+{
+  "generatedAt": "2026-11-29T05:14:21.8639786+00:00",
+  "totalCostUsd": 0.0201,
+  "totalCalls": 24,
+  "tickets": 60,
+  "files": [
+    {
+      "name": "AppSettings.cs",
+      "lines": 26
+    },
+    {
+      "name": "CheckoutService.cs",
+      "lines": 44
+    },
+    {
+      "name": "DiscountCatalog.cs",
+      "lines": 26
+    },
+    {
+      "name": "Models.cs",
+      "lines": 35
+    },
+    {
+      "name": "Money.cs",
+      "lines": 43
+    },
+    {
+      "name": "OrderRepository.cs",
+      "lines": 57
+    },
+    {
+      "name": "PaymentGateway.cs",
+      "lines": 56
+    },
+    {
+      "name": "PricingService.cs",
+      "lines": 27
+    },
+    {
+      "name": "ReconciliationJob.cs",
+      "lines": 34
+    },
+    {
+      "name": "RefundService.cs",
+      "lines": 33
+    },
+    {
+      "name": "RetryPolicy.cs",
+      "lines": 34
+    },
+    {
+      "name": "TaxCalculator.cs",
+      "lines": 24
+    },
+    {
+      "name": "WebhookHandler.cs",
+      "lines": 37
+    }
+  ],
+  "bugs": [
+    {
+      "id": "L1",
+      "kind": "local",
+      "title": "Expired discount codes are honoured and active ones ignored",
+      "files": [
+        "DiscountCatalog.cs"
+      ]
+    },
+    {
+      "id": "L2",
+      "kind": "local",
+      "title": "Discount cap uses Math.Max, so every order gets at least 500 TRY off",
+      "files": [
+        "PricingService.cs"
+      ]
+    },
+    {
+      "id": "L3",
+      "kind": "local",
+      "title": "VAT is truncated instead of rounded half away from zero",
+      "files": [
+        "TaxCalculator.cs"
+      ]
+    },
+    {
+      "id": "L4",
+      "kind": "local",
+      "title": "Full card number is written to the logs",
+      "files": [
+        "PaymentGateway.cs"
+      ]
+    },
+    {
+      "id": "L5",
+      "kind": "local",
+      "title": "Off by one: the call is attempted MaxAttempts \u002B 1 times",
+      "files": [
+        "RetryPolicy.cs"
+      ]
+    },
+    {
+      "id": "L6",
+      "kind": "local",
+      "title": "A failed payment is reported to the caller as success",
+      "files": [
+        "CheckoutService.cs"
+      ]
+    },
+    {
+      "id": "L7",
+      "kind": "local",
+      "title": "Refund limit check is inverted: refunds above the paid amount pass, smaller ones fail",
+      "files": [
+        "RefundService.cs"
+      ]
+    },
+    {
+      "id": "L8",
+      "kind": "local",
+      "title": "SQL injection through string interpolation of the email",
+      "files": [
+        "OrderRepository.cs"
+      ]
+    },
+    {
+      "id": "L9",
+      "kind": "local",
+      "title": "Webhook signature is computed but the result is ignored",
+      "files": [
+        "WebhookHandler.cs"
+      ]
+    },
+    {
+      "id": "L10",
+      "kind": "local",
+      "title": "A new HttpClient per order, socket exhaustion under load",
+      "files": [
+        "ReconciliationJob.cs"
+      ]
+    },
+    {
+      "id": "X1",
+      "kind": "cross",
+      "title": "Checkout sends lira to a gateway that expects kuru\u015F, charging 100x less",
+      "files": [
+        "CheckoutService.cs",
+        "Money.cs",
+        "PaymentGateway.cs"
+      ]
+    },
+    {
+      "id": "X2",
+      "kind": "cross",
+      "title": "Timeout read from a key that does not exist (TimeoutSeconds vs TimeoutMs), so the configured timeout is never used",
+      "files": [
+        "AppSettings.cs",
+        "RetryPolicy.cs"
+      ]
+    },
+    {
+      "id": "X3",
+      "kind": "cross",
+      "title": "FindAsync returns null for unknown ids, callers dereference it",
+      "files": [
+        "CheckoutService.cs",
+        "OrderRepository.cs",
+        "RefundService.cs"
+      ]
+    },
+    {
+      "id": "X4",
+      "kind": "cross",
+      "title": "Provider status codes (1 Authorized, 2 Captured, 3 Declined) cast straight to PaymentStatus, whose values differ",
+      "files": [
+        "Models.cs",
+        "PaymentGateway.cs",
+        "WebhookHandler.cs"
+      ]
+    },
+    {
+      "id": "X5",
+      "kind": "cross",
+      "title": "Charge and refund use the same idempotency key, so a refund is always rejected as a duplicate",
+      "files": [
+        "CheckoutService.cs",
+        "Models.cs",
+        "RefundService.cs"
+      ]
+    },
+    {
+      "id": "X6",
+      "kind": "cross",
+      "title": "Discount rate is a 0-1 fraction but Money.Percent expects 0-100, so 15% off becomes 0.15% off",
+      "files": [
+        "DiscountCatalog.cs",
+        "Money.cs",
+        "PricingService.cs"
+      ]
+    },
+    {
+      "id": "X7",
+      "kind": "cross",
+      "title": "VAT is added twice: TaxCalculator.Apply already returns the gross amount",
+      "files": [
+        "PricingService.cs",
+        "TaxCalculator.cs"
+      ]
+    },
+    {
+      "id": "X8",
+      "kind": "cross",
+      "title": "Retry policy retries every exception, including declines that must never be retried",
+      "files": [
+        "PaymentGateway.cs",
+        "RetryPolicy.cs"
+      ]
+    },
+    {
+      "id": "X9",
+      "kind": "cross",
+      "title": "Webhook compares currency with \u0022TL\u0022 but the system uses ISO \u0022TRY\u0022, so every webhook is dropped",
+      "files": [
+        "Money.cs",
+        "WebhookHandler.cs"
+      ]
+    },
+    {
+      "id": "X10",
+      "kind": "cross",
+      "title": "Repository returns at most 100 rows per page, job stops when a page is not 500, so only the first 100 pending orders are reconciled",
+      "files": [
+        "OrderRepository.cs",
+        "ReconciliationJob.cs"
+      ]
+    }
+  ],
+  "coLocation": [
+    {
+      "agents": 1,
+      "split": [
+        [
+          "AppSettings.cs",
+          "CheckoutService.cs",
+          "DiscountCatalog.cs",
+          "Models.cs",
+          "Money.cs",
+          "OrderRepository.cs",
+          "PaymentGateway.cs",
+          "PricingService.cs",
+          "ReconciliationJob.cs",
+          "RefundService.cs",
+          "RetryPolicy.cs",
+          "TaxCalculator.cs",
+          "WebhookHandler.cs"
+        ]
+      ],
+      "coLocatedCrossBugs": [
+        "X1",
+        "X2",
+        "X3",
+        "X4",
+        "X5",
+        "X6",
+        "X7",
+        "X8",
+        "X9",
+        "X10"
+      ]
+    },
+    {
+      "agents": 5,
+      "split": [
+        [
+          "AppSettings.cs",
+          "CheckoutService.cs",
+          "DiscountCatalog.cs"
+        ],
+        [
+          "Models.cs",
+          "Money.cs",
+          "OrderRepository.cs"
+        ],
+        [
+          "PaymentGateway.cs",
+          "PricingService.cs",
+          "ReconciliationJob.cs"
+        ],
+        [
+          "RefundService.cs",
+          "RetryPolicy.cs"
+        ],
+        [
+          "TaxCalculator.cs",
+          "WebhookHandler.cs"
+        ]
+      ],
+      "coLocatedCrossBugs": []
+    }
+  ],
+  "simple": [
+    {
+      "model": "claude-haiku-5-5",
+      "agents": 10,
+      "variant": "naive",
+      "reps": 1,
+      "wallSeconds": {
+        "Mean": 3.99,
+        "Min": 3.99,
+        "Max": 3.99
+      },
+      "costUsd": {
+        "Mean": 0.0027,
+        "Min": 0.0027,
+        "Max": 0.0027
+      },
+      "inputTokens": {
+        "Mean": 9512,
+        "Min": 9512,
+        "Max": 9512
+      },
+      "outputTokens": {
+        "Mean": 3417,
+        "Min": 3417,
+        "Max": 3417
+      },
+      "accuracy": {
+        "Mean": 0.9833,
+        "Min": 0.9833,
+        "Max": 0.9833
+      },
+      "categoryAccuracy": {
+        "Mean": 0.9833,
+        "Min": 0.9833,
+        "Max": 0.9833
+      },
+      "amountAccuracy": {
+        "Mean": 1,
+        "Min": 1,
+        "Max": 1
+      },
+      "urgentAccuracy": {
+        "Mean": 1,
+        "Min": 1,
+        "Max": 1
+      },
+      "missing": 0,
+      "wrongIds": [
+        {
+          "id": 54,
+          "times": 1
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "agents": 1,
+      "variant": "single",
+      "reps": 1,
+      "wallSeconds": {
+        "Mean": 9.739,
+        "Min": 9.739,
+        "Max": 9.739
+      },
+      "costUsd": {
+        "Mean": 0.0015,
+        "Min": 0.0015,
+        "Max": 0.0015
+      },
+      "inputTokens": {
+        "Mean": 2825,
+        "Min": 2825,
+        "Max": 2825
+      },
+      "outputTokens": {
+        "Mean": 2421,
+        "Min": 2421,
+        "Max": 2421
+      },
+      "accuracy": {
+        "Mean": 0.9833,
+        "Min": 0.9833,
+        "Max": 0.9833
+      },
+      "categoryAccuracy": {
+        "Mean": 0.9833,
+        "Min": 0.9833,
+        "Max": 0.9833
+      },
+      "amountAccuracy": {
+        "Mean": 1,
+        "Min": 1,
+        "Max": 1
+      },
+      "urgentAccuracy": {
+        "Mean": 1,
+        "Min": 1,
+        "Max": 1
+      },
+      "missing": 0,
+      "wrongIds": [
+        {
+          "id": 12,
+          "times": 1
+        }
+      ]
+    }
+  ],
+  "review": [
+    {
+      "model": "claude-haiku-5-5",
+      "agents": 5,
+      "variant": "contracts",
+      "reps": 1,
+      "wallSeconds": {
+        "Mean": 18.242,
+        "Min": 18.242,
+        "Max": 18.242
+      },
+      "mergeSeconds": {
+        "Mean": 9.134,
+        "Min": 9.134,
+        "Max": 9.134
+      },
+      "costUsd": {
+        "Mean": 0.0079,
+        "Min": 0.0079,
+        "Max": 0.0079
+      },
+      "inputTokens": {
+        "Mean": 30172,
+        "Min": 30172,
+        "Max": 30172
+      },
+      "outputTokens": {
+        "Mean": 9731,
+        "Min": 9731,
+        "Max": 9731
+      },
+      "localFound": {
+        "Mean": 10,
+        "Min": 10,
+        "Max": 10
+      },
+      "crossFound": {
+        "Mean": 8,
+        "Min": 8,
+        "Max": 8
+      },
+      "findings": {
+        "Mean": 23,
+        "Min": 23,
+        "Max": 23
+      },
+      "extra": {
+        "Mean": 4,
+        "Min": 4,
+        "Max": 4
+      },
+      "perBug": {
+        "L1": 1,
+        "L2": 1,
+        "L3": 1,
+        "L4": 1,
+        "L5": 1,
+        "L6": 1,
+        "L7": 1,
+        "L8": 1,
+        "L9": 1,
+        "L10": 1,
+        "X1": 1,
+        "X2": 1,
+        "X3": 0,
+        "X4": 1,
+        "X5": 1,
+        "X6": 0,
+        "X7": 1,
+        "X8": 1,
+        "X9": 1,
+        "X10": 1
+      },
+      "nearMiss": [],
+      "extraFindings": [
+        "CheckoutService.cs:34 The order is marked Captured without checking result.Success, so a ChargeResult reporting failure still records the order as paid.",
+        "OrderRepository.cs:31 The null-forgiving \u0060!\u0060 suppresses the null returned for an unknown id, so callers receive a null Order typed as non-nullable and fail later with a NullReferenceException.",
+        "Models.cs:16 Total and Paid are not initialised, so they default to Money with a null Currency, and any later Money arithmetic on them against TRY amounts throws a currency mismatch exception.",
+        "RefundService.cs:28 The result of the gateway refund is never checked, so Paid is reduced and the status is changed even when the provider reports the refund failed, leaving the order\u0027s money state wrong."
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "agents": 5,
+      "variant": "naive",
+      "reps": 1,
+      "wallSeconds": {
+        "Mean": 17.65,
+        "Min": 17.65,
+        "Max": 17.65
+      },
+      "mergeSeconds": {
+        "Mean": 8.63,
+        "Min": 8.63,
+        "Max": 8.63
+      },
+      "costUsd": {
+        "Mean": 0.0055,
+        "Min": 0.0055,
+        "Max": 0.0055
+      },
+      "inputTokens": {
+        "Mean": 13698,
+        "Min": 13698,
+        "Max": 13698
+      },
+      "outputTokens": {
+        "Mean": 8175,
+        "Min": 8175,
+        "Max": 8175
+      },
+      "localFound": {
+        "Mean": 9,
+        "Min": 9,
+        "Max": 9
+      },
+      "crossFound": {
+        "Mean": 4,
+        "Min": 4,
+        "Max": 4
+      },
+      "findings": {
+        "Mean": 18,
+        "Min": 18,
+        "Max": 18
+      },
+      "extra": {
+        "Mean": 4,
+        "Min": 4,
+        "Max": 4
+      },
+      "perBug": {
+        "L1": 1,
+        "L2": 1,
+        "L3": 1,
+        "L4": 1,
+        "L5": 0,
+        "L6": 1,
+        "L7": 1,
+        "L8": 1,
+        "L9": 1,
+        "L10": 1,
+        "X1": 0,
+        "X2": 0,
+        "X3": 0,
+        "X4": 1,
+        "X5": 1,
+        "X6": 0,
+        "X7": 1,
+        "X8": 1,
+        "X9": 0,
+        "X10": 0
+      },
+      "nearMiss": [
+        "CheckoutService.cs:30 Casting order.Total.Lira to long truncates any fractional amount, so the gateway can charge less than the order total."
+      ],
+      "extraFindings": [
+        "CheckoutService.cs:30 Casting order.Total.Lira to long truncates any fractional amount, so the gateway can charge less than the order total.",
+        "OrderRepository.cs:31 The null-forgiving operator hides a null result from QuerySingleOrDefaultAsync behind a non-nullable Order return type, so a missing order id makes callers hit a NullReferenceException instead of handling not-found.",
+        "Models.cs:17 Order.Paid (and Total on line 16) are not initialized to Money.Zero, so a new order holds default(Money) with a null Currency, and the first Paid \u002B amount call throws the currency-mismatch exception.",
+        "RefundService.cs:28 Paid is reduced before checking whether the gateway refund succeeded, so a declined or failed refund still lowers the recorded paid amount and corrupts the order\u0027s money state."
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "agents": 1,
+      "variant": "single",
+      "reps": 1,
+      "wallSeconds": {
+        "Mean": 18.168,
+        "Min": 18.168,
+        "Max": 18.168
+      },
+      "mergeSeconds": {
+        "Mean": 0,
+        "Min": 0,
+        "Max": 0
+      },
+      "costUsd": {
+        "Mean": 0.0027,
+        "Min": 0.0027,
+        "Max": 0.0027
+      },
+      "inputTokens": {
+        "Mean": 9839,
+        "Min": 9839,
+        "Max": 9839
+      },
+      "outputTokens": {
+        "Mean": 3335,
+        "Min": 3335,
+        "Max": 3335
+      },
+      "localFound": {
+        "Mean": 10,
+        "Min": 10,
+        "Max": 10
+      },
+      "crossFound": {
+        "Mean": 8,
+        "Min": 8,
+        "Max": 8
+      },
+      "findings": {
+        "Mean": 19,
+        "Min": 19,
+        "Max": 19
+      },
+      "extra": {
+        "Mean": 1,
+        "Min": 1,
+        "Max": 1
+      },
+      "perBug": {
+        "L1": 1,
+        "L2": 1,
+        "L3": 1,
+        "L4": 1,
+        "L5": 1,
+        "L6": 1,
+        "L7": 1,
+        "L8": 1,
+        "L9": 1,
+        "L10": 1,
+        "X1": 1,
+        "X2": 1,
+        "X3": 0,
+        "X4": 1,
+        "X5": 1,
+        "X6": 0,
+        "X7": 1,
+        "X8": 1,
+        "X9": 1,
+        "X10": 1
+      },
+      "nearMiss": [],
+      "extraFindings": [
+        "OrderRepository.cs:31 A missing order is returned as null while the interface declares a non-nullable Order, so callers such as CheckoutService dereference null and throw NullReferenceException."
+      ]
+    }
+  ]
+}
