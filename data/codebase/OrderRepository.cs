@@ -28,7 +28,7 @@ public sealed class OrderRepository(NpgsqlDataSource db) : IOrderRepository
         await using var conn = await db.OpenConnectionAsync(ct);
         var row = await conn.QuerySingleOrDefaultAsync<Order>(
             new CommandDefinition("select * from orders where id = @id", new { id }, cancellationToken: ct));
-        return row!;
+        return row!; // #SEE:X3
     }
 
     public async Task SaveAsync(Order order, CancellationToken ct)
