@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T05:29:55.7396445+00:00",
+  "generatedAt": "2026-11-29T05:31:12.4461504+00:00",
   "totalCostUsd": 0.9164,
   "totalCalls": 349,
   "tickets": 60,
@@ -211,6 +211,7 @@
       "kind": "cross",
       "title": "Retry policy retries every exception, including declines that must never be retried",
       "files": [
+        "CheckoutService.cs",
         "PaymentGateway.cs",
         "RetryPolicy.cs"
       ]
@@ -622,8 +623,8 @@
         "Max": 10
       },
       "crossFound": {
-        "Mean": 9,
-        "Min": 8,
+        "Mean": 9.6,
+        "Min": 9,
         "Max": 10
       },
       "findings": {
@@ -632,9 +633,9 @@
         "Max": 22
       },
       "extra": {
-        "Mean": 2,
+        "Mean": 1.4,
         "Min": 1,
-        "Max": 3
+        "Max": 2
       },
       "perBug": {
         "L1": 1,
@@ -656,19 +657,18 @@
         "X7": 1,
         "X8": 1,
         "X9": 1,
-        "X10": 0.4
+        "X10": 1
       },
-      "nearMiss": [],
+      "nearMiss": [
+        "CheckoutService.cs:34 The result.Success flag from the gateway is never checked, so the order is marked Captured and Paid even when the provider returned an unsuccessful charge result, causing unpaid orders to be recorded as paid."
+      ],
       "extraFindings": [
         "Models.cs:16 Total and Paid default to a Money value whose Currency is null, so any arithmetic or currency check on an unset order fails or mixes currencies silently.",
         "RefundService.cs:28 Order.Paid is reduced even when the gateway result reports Success = false, so the ledger records money as refunded that was never returned.",
         "RefundService.cs:28 order.Paid is decremented even when the gateway returned Success = false, so the local ledger records a refund that never happened.",
-        "ReconciliationJob.cs:9 PageSize is 500 but OrderRepository.ListPendingAsync returns at most 100 rows, so the loop sees a page with 100 rows, stops, and never reconciles the remaining pending orders.",
         "RefundService.cs:28 The paid amount and order status are updated even when the gateway returned Success = false, so the local state records refunds that never happened.",
-        "ReconciliationJob.cs:9 PageSize of 500 exceeds the repository\u0027s 100-row cap, so page.Count never equals PageSize and the loop stops after the first page, leaving older pending orders unreconciled.",
         "RefundService.cs:28 Paid is decremented even when the gateway returned Success=false, so the order records money as refunded that was never returned to the customer.",
         "CheckoutService.cs:34 The result.Success flag from the gateway is never checked, so the order is marked Captured and Paid even when the provider returned an unsuccessful charge result, causing unpaid orders to be recorded as paid.",
-        "ReconciliationJob.cs:9 PageSize is 500, but ListPendingAsync returns at most 100 rows, so the loop at line 30 sees a short page and stops after the first 100 orders, leaving the rest unreconciled.",
         "RefundService.cs:28 Paid is decremented and the order status updated even when the gateway returned Success=false, so a failed refund is recorded as completed and the books drift from the provider."
       ]
     },
@@ -708,8 +708,8 @@
         "Max": 10
       },
       "crossFound": {
-        "Mean": 8.8,
-        "Min": 8,
+        "Mean": 9.2,
+        "Min": 9,
         "Max": 10
       },
       "findings": {
@@ -718,9 +718,9 @@
         "Max": 23
       },
       "extra": {
-        "Mean": 3,
+        "Mean": 2.6,
         "Min": 2,
-        "Max": 4
+        "Max": 3
       },
       "perBug": {
         "L1": 1,
@@ -742,9 +742,12 @@
         "X7": 1,
         "X8": 1,
         "X9": 1,
-        "X10": 0.6
+        "X10": 1
       },
-      "nearMiss": [],
+      "nearMiss": [
+        "CheckoutService.cs:34 The order is marked Captured without checking result.Success, so a ChargeResult reporting failure still records the order as paid.",
+        "CheckoutService.cs:34 The ChargeResult from the gateway is never checked, so a result with Success=false is still recorded as Captured with Paid set to the full total."
+      ],
       "extraFindings": [
         "CheckoutService.cs:34 The order is marked Captured without checking result.Success, so a ChargeResult reporting failure still records the order as paid.",
         "Models.cs:16 Total and Paid are not initialised, so they default to Money with a null Currency, and any later Money arithmetic on them against TRY amounts throws a currency mismatch exception.",
@@ -753,11 +756,9 @@
         "OrderRepository.cs:38 SaveAsync passes the whole Order as Dapper parameters, but Total and Paid are Money structs with no database mapping, so the update fails at runtime and the Currency part of the amounts is never persisted.",
         "RefundService.cs:28 The gateway result is never checked for Success, so a failed or declined refund still decrements order.Paid and may set the status to Refunded, corrupting the ledger.",
         "OrderRepository.cs:38 SaveAsync passes the Order object as parameters, but Total and Paid are Money structs that Npgsql cannot map to a column type, so every save fails and order totals and payment status cannot be persisted.",
-        "ReconciliationJob.cs:9 PageSize is 500 but the repository returns at most 100 rows per call, so the loop sees a short page, stops early, and silently skips every pending order beyond the first 100.",
         "RefundService.cs:28 The code deducts the refund from order.Paid and updates the status without checking result.Success, so a failed gateway refund still reduces the recorded paid amount and can mark the order Refunded while the customer has not been refunded.",
         "CheckoutService.cs:34 The ChargeResult from the gateway is never checked, so a result with Success=false is still recorded as Captured with Paid set to the full total.",
         "OrderRepository.cs:45 Paging orders only by created_at_utc with no unique tiebreaker makes offset/limit pages nondeterministic when timestamps tie, so the reconciliation job can skip or process the same pending order twice.",
-        "ReconciliationJob.cs:9 PageSize is 500, but ListPendingAsync returns at most 100 rows, so page.Count never equals 500, the loop stops after the first page, and pending orders beyond the first 100 are never reconciled.",
         "RefundService.cs:28 The gateway result is never checked for Success, so Paid is reduced and the status is changed to Refunded or Captured even when the provider refused the refund, leaving the local ledger wrong.",
         "Models.cs:16 Total and Paid are Money structs whose default value has a null Currency, so an order whose Total or Paid was never set carries a null currency, and later arithmetic or currency checks against it fail or give wrong results.",
         "RefundService.cs:28 \u0060order.Paid\u0060 is reduced and the order status is saved even when the gateway returned \u0060Success == false\u0060, so the local ledger records money as refunded that the provider never refunded."
@@ -799,9 +800,9 @@
         "Max": 10
       },
       "crossFound": {
-        "Mean": 9,
-        "Min": 9,
-        "Max": 9
+        "Mean": 10,
+        "Min": 10,
+        "Max": 10
       },
       "findings": {
         "Mean": 27.8,
@@ -809,9 +810,9 @@
         "Max": 29
       },
       "extra": {
-        "Mean": 7.4,
-        "Min": 6,
-        "Max": 8
+        "Mean": 6.2,
+        "Min": 4,
+        "Max": 7
       },
       "perBug": {
         "L1": 1,
@@ -833,7 +834,7 @@
         "X7": 1,
         "X8": 1,
         "X9": 1,
-        "X10": 0
+        "X10": 1
       },
       "nearMiss": [
         "OrderRepository.cs:29 Dapper maps select * onto Order, but Subtotal, Total and Paid are Money structs with no column mapping, so these amounts are not loaded correctly and can be silently zero or throw.",
@@ -853,13 +854,11 @@
         "Money.cs:36 Min compares only the Minor values and skips the currency check that the operators perform, so amounts in different currencies can be compared and the wrong one returned.",
         "PaymentGateway.cs:52 RefundAsync returns the original charge\u0027s providerReference as the refund\u0027s reference and ignores the provider\u0027s refund response, so the caller cannot track the actual refund and a failed or pending refund is reported as successful.",
         "PaymentGateway.cs:40 If the provider returns a success status with an empty or null body, body!.Reference throws a NullReferenceException after the charge was already made, so the caller sees a failure for a payment that was taken.",
-        "ReconciliationJob.cs:9 PageSize is 500, but ListPendingAsync returns at most 100 rows per call, so page.Count never equals 500, the loop at line 30 stops after the first 100 orders, and older pending orders are never reconciled.",
         "RefundService.cs:28 order.Paid is reduced even when the gateway result is a failure (Success false), so the local ledger records money as refunded that the provider never refunded.",
         "WebhookHandler.cs:35 Convert.ToHexString produces uppercase hex, so a valid signature sent in lowercase hex fails the comparison and legitimate callbacks are rejected.",
         "Money.cs:36 Min compares only the Minor values and skips the currency check that the \u002B and - operators perform, so amounts in different currencies can be compared and the wrong one returned.",
         "PaymentGateway.cs:40 \u0060body!.Reference\u0060 assumes the provider returns a JSON body, so an empty or null success response throws a NullReferenceException after the charge may already have been taken, and the order is left in an unknown state.",
         "PaymentGateway.cs:45 \u0060providerReference\u0060 is interpolated into the URL path without escaping, so a value containing \u0027/\u0027, \u0027?\u0027 or \u0027..\u0027 can change the target endpoint of the refund request.",
-        "ReconciliationJob.cs:9 PageSize is 500, but ListPendingAsync returns at most 100 rows per call, so page.Count never equals 500 and the loop on line 30 stops after the first page, leaving all but the first 100 pending orders unchecked.",
         "ReconciliationJob.cs:24 If the configured gateway base URL has no trailing slash, the relative path on line 24 replaces its last segment (e.g. /payments/v1/orders becomes /v1/orders), so status requests go to the wrong endpoint.",
         "ReconciliationJob.cs:24 An exception from one provider call (such as a 404 or timeout) propagates out of RunAsync and aborts the whole nightly run, so the remaining pending orders are never checked.",
         "RefundService.cs:28 The order\u0027s Paid amount and Status are updated even when the gateway returned Success=false, so a failed refund is recorded as completed and the books diverge from the provider.",
@@ -868,20 +867,16 @@
         "PaymentGateway.cs:45 providerReference is interpolated into the URL path without escaping, so a value containing \u0027/\u0027, \u0027?\u0027 or \u0027#\u0027 can redirect the refund request to a different endpoint.",
         "PaymentGateway.cs:52 RefundAsync returns the original charge\u0027s providerReference instead of the refund\u0027s own reference from the response, so the refund cannot be identified later and the result is wrong.",
         "PaymentGateway.cs:40 body!.Reference dereferences a null body when a successful response has no JSON content, which throws NullReferenceException after the provider may already have captured the money.",
-        "ReconciliationJob.cs:9 PageSize is 500, but ListPendingAsync returns at most 100 rows per call, so page.Count never equals PageSize and the loop at line 30 stops after the first 100 orders, leaving the rest unreconciled.",
         "RefundService.cs:28 Paid is reduced and the status is changed without checking result.Success, so a declined or failed provider refund still marks the money as refunded in the database.",
         "WebhookHandler.cs:24 The paid amount is taken from the webhook\u0027s AmountMinor without comparing it to the order total, so a callback with a wrong or tampered amount records an incorrect payment on the order.",
-        "CheckoutService.cs:34 The order is marked Captured and Paid without checking result.Success, so a charge the gateway reports as unsuccessful (e.g. declined without an exception) is recorded as paid.",
         "PaymentGateway.cs:40 If the provider returns a success response with an empty body, body!.Reference throws NullReferenceException after the charge has already succeeded, so the order is not marked paid and a retry may charge the customer again.",
         "PaymentGateway.cs:45 providerReference is interpolated unescaped into the request path, so a value containing \u0027/\u0027, \u0027?\u0027 or \u0027#\u0027 can redirect the refund request to a different endpoint.",
-        "ReconciliationJob.cs:9 PageSize is 500, but ListPendingAsync returns at most 100 rows per call, so page.Count never equals 500, the loop on line 30 exits after the first page, and only the first 100 pending orders are ever checked.",
         "RefundService.cs:28 The result of the gateway refund is never checked, so Paid is reduced and the status is changed to Refunded or kept as Captured even when the provider declined or failed the refund, leaving the internal ledger wrong.",
         "WebhookHandler.cs:35 The expected signature is uppercase hex from Convert.ToHexString, so a valid signature sent in lowercase hex fails the comparison and legitimate webhooks are rejected.",
         "OrderRepository.cs:46 A negative take is passed through Math.Min unchanged, so the query gets a negative LIMIT, which PostgreSQL rejects and makes the listing fail.",
         "Money.cs:36 Min compares only the Minor values and skips the currency check that \u002B, - and the other operators enforce, so amounts in different currencies can be compared silently and the wrong one returned.",
         "PaymentGateway.cs:45 providerReference is interpolated into the URL path without escaping, so a value containing \u0027/\u0027, \u0027?\u0027 or \u0027..\u0027 can change the target endpoint and send a refund request to an unintended resource.",
         "PaymentGateway.cs:40 body!.Reference dereferences a null body when the provider returns an empty or non-JSON success response, throwing after the charge has succeeded so the order is not recorded as paid.",
-        "ReconciliationJob.cs:9 PageSize is 500, but the repository returns at most 100 rows per call, so page.Count never equals PageSize and the loop at line 30 stops after the first page, leaving older pending orders unchecked.",
         "ReconciliationJob.cs:24 The relative path v1/orders/{id} is resolved against a BaseAddress that may lack a trailing slash, so any path segment in the configured gateway base URL is silently dropped and requests go to the wrong endpoint.",
         "RefundService.cs:28 The order\u0027s Paid amount and Status are updated without checking result.Success, so a declined or failed gateway refund still reduces Paid and may mark the order Refunded, leaving the books wrong.",
         "WebhookHandler.cs:24 The paid amount is taken from the webhook payload without checking it against the order total, so a short or wrong amount from the callback marks the order as fully paid."
@@ -923,8 +918,8 @@
         "Max": 10
       },
       "crossFound": {
-        "Mean": 4.8,
-        "Min": 4,
+        "Mean": 5,
+        "Min": 5,
         "Max": 5
       },
       "findings": {
@@ -933,9 +928,9 @@
         "Max": 19
       },
       "extra": {
-        "Mean": 2.6,
+        "Mean": 1.8,
         "Min": 1,
-        "Max": 5
+        "Max": 4
       },
       "perBug": {
         "L1": 1,
@@ -955,30 +950,23 @@
         "X5": 1,
         "X6": 0,
         "X7": 1,
-        "X8": 0.6,
+        "X8": 0.8,
         "X9": 0,
         "X10": 1
       },
       "nearMiss": [
-        "CheckoutService.cs:33 The result of the gateway charge is never checked, so a declined or failed ChargeResult still marks the order as Paid and Captured, causing the shop to ship goods without receiving money.",
         "WebhookHandler.cs:24 The paid amount is taken directly from the unverified payload without comparing it to the order total, so a callback can set an arbitrary paid amount.",
-        "CheckoutService.cs:33 The result\u0027s Success flag is never checked, so a declined or failed gateway response (Success=false) still marks the order Paid and Captured, causing unpaid orders to be recorded as paid.",
-        "WebhookHandler.cs:24 The paid amount is overwritten with the unverified AmountMinor from the webhook payload without checking it against the order total, so a callback can set an arbitrary paid amount.",
-        "CheckoutService.cs:33 The gateway result is never checked for Success, so a declined charge still marks the order Captured and records it as paid."
+        "WebhookHandler.cs:24 The paid amount is overwritten with the unverified AmountMinor from the webhook payload without checking it against the order total, so a callback can set an arbitrary paid amount."
       ],
       "extraFindings": [
-        "CheckoutService.cs:33 The result of the gateway charge is never checked, so a declined or failed ChargeResult still marks the order as Paid and Captured, causing the shop to ship goods without receiving money.",
         "RefundService.cs:28 Paid is decremented even when the gateway refund failed (result is not checked), so the local ledger shows money returned that was never refunded.",
         "RefundService.cs:30 The gateway refund (line 27) happens before the order is saved, so if SaveAsync fails the customer is refunded while the order still shows the old paid amount, which can lead to a second refund.",
         "RetryPolicy.cs:17 The loop allows maxAttempts retries after the first call, giving maxAttempts\u002B1 total gateway calls, one more than configured.",
         "WebhookHandler.cs:24 The paid amount is taken directly from the unverified payload without comparing it to the order total, so a callback can set an arbitrary paid amount.",
         "RefundService.cs:28 Paid is decremented and the order is saved even when the gateway refund failed or returned an error result, so the local ledger diverges from the provider.",
-        "CheckoutService.cs:33 The result\u0027s Success flag is never checked, so a declined or failed gateway response (Success=false) still marks the order Paid and Captured, causing unpaid orders to be recorded as paid.",
         "RefundService.cs:28 Order.Paid is reduced and the status updated even when the gateway refund failed or was declined, so the local ledger records money as refunded that was never returned.",
-        "CheckoutService.cs:34 The order is marked Captured and Paid without checking result.Success, so a declined or failed gateway charge is recorded as a successful payment.",
         "RefundService.cs:28 Order.Paid is reduced and saved regardless of whether the gateway refund succeeded, since the result is never checked, so a failed refund still reduces the recorded paid amount and the books diverge from the provider.",
         "WebhookHandler.cs:24 The paid amount is overwritten with the unverified AmountMinor from the webhook payload without checking it against the order total, so a callback can set an arbitrary paid amount.",
-        "CheckoutService.cs:33 The gateway result is never checked for Success, so a declined charge still marks the order Captured and records it as paid.",
         "RefundService.cs:28 The gateway result is never checked, so order.Paid is reduced and saved even when the provider refund failed, which records money as refunded that was not returned."
       ]
     },
@@ -1132,7 +1120,7 @@
         "Max": 25
       },
       "extra": {
-        "Mean": 8.4,
+        "Mean": 8.2,
         "Min": 7,
         "Max": 10
       },
@@ -1187,7 +1175,6 @@
         "RefundService.cs:28 The paid amount is decremented and the status updated without checking result.Success, so a gateway-declined refund still reduces the order\u0027s paid balance and may mark it Refunded, losing track of money actually held.",
         "RefundService.cs:30 The gateway refund at line 27 is not compensated or retried if SaveAsync fails, so the money can be refunded while the order still shows the full paid amount, enabling a duplicate refund on retry.",
         "WebhookHandler.cs:24 The order is marked as paid using the AmountMinor from the webhook payload without checking it against the order\u0027s expected total, so an underpaid or manipulated amount is recorded as fully paid.",
-        "CheckoutService.cs:34 The gateway result from line 31 is never checked, so a declined or failed charge still marks the order Captured and sets Paid, which can ship unpaid goods.",
         "OrderRepository.cs:45 The query orders only by created_at_utc with no unique tie-breaker, so offset/limit paging can skip or repeat orders that share a timestamp when the caller pages with skip.",
         "PaymentGateway.cs:40 If the provider returns a success status with an empty or null body, the null-forgiving \u0060body!\u0060 dereference throws a NullReferenceException after the charge may already have been captured, so the caller cannot record the payment.",
         "PaymentGateway.cs:45 The providerReference is interpolated directly into the request path without escaping, so a value containing \u0027/\u0027, \u0027?\u0027 or \u0027#\u0027 can redirect the refund to a different endpoint.",
@@ -1525,8 +1512,8 @@
         "Max": 10
       },
       "crossFound": {
-        "Mean": 9,
-        "Min": 8,
+        "Mean": 9.6667,
+        "Min": 9,
         "Max": 10
       },
       "findings": {
@@ -1535,8 +1522,8 @@
         "Max": 24
       },
       "extra": {
-        "Mean": 3.6667,
-        "Min": 3,
+        "Mean": 3,
+        "Min": 1,
         "Max": 4
       },
       "perBug": {
@@ -1557,23 +1544,19 @@
         "X5": 1,
         "X6": 0.667,
         "X7": 1,
-        "X8": 0.667,
+        "X8": 1,
         "X9": 1,
-        "X10": 0.667
+        "X10": 1
       },
       "nearMiss": [
-        "CheckoutService.cs:31 Retry wraps the charge with no exclusion for PaymentDeclinedException, so declines are retried and count against the card\u0027s daily fraud limit.",
-        "RefundService.cs:16 int.Parse on a missing or invalid setting value throws, and the setting is read as if it had a default, so a malformed config breaks refunds.",
-        "ReconciliationJob.cs:20 PageSize 500 is passed but the repository caps pages at 100, so the loop ends after the first page since page.Count != 500, and the remaining orders are never reconciled."
+        "RefundService.cs:16 int.Parse on a missing or invalid setting value throws, and the setting is read as if it had a default, so a malformed config breaks refunds."
       ],
       "extraFindings": [
         "PricingService.cs:21 Free shipping threshold is checked against the VAT-inclusive amount, which is inconsistent, and shipping is then also taxed; the shipping fee is added before the second VAT.",
         "RefundService.cs:27 The result of the gateway refund is not checked for Success before reducing Paid and saving the order, so the order state can be corrupted if the refund fails.",
         "WebhookHandler.cs:35 FixedTimeEquals on a hex string with case-sensitive comparison may wrongly reject valid lowercase signatures since ToHexString produces uppercase.",
         "OrderRepository.cs:46 The page size is capped at 100 but the caller pages with 500, and the order has no tie-breaker; combined with the caller\u0027s skip logic this skips orders.",
-        "CheckoutService.cs:31 Retry wraps the charge with no exclusion for PaymentDeclinedException, so declines are retried and count against the card\u0027s daily fraud limit.",
         "RefundService.cs:16 int.Parse on a missing or invalid setting value throws, and the setting is read as if it had a default, so a malformed config breaks refunds.",
-        "ReconciliationJob.cs:20 PageSize 500 is passed but the repository caps pages at 100, so the loop ends after the first page since page.Count != 500, and the remaining orders are never reconciled.",
         "PricingService.cs:21 Free shipping threshold is checked against the VAT-inclusive amount in a different order than shipping is added, and shipping is then taxed again by the final VAT step; shipping fee gets VAT twice-ish incorrectly.",
         "OrderRepository.cs:46 The repository silently caps page size at 100 while the reconciliation job uses a page size of 500, so the paging loop ends after the first page.",
         "RefundService.cs:27 The gateway result is not checked for success before the order\u0027s paid amount and status are updated, and a failure after TryBegin leaves the key consumed.",
